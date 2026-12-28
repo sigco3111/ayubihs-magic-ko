@@ -1,0 +1,1 @@
+var e={base:0,hips:1,leg:2,torso:3,head:4,armL:5,armR:6,propL:7,propR:8};export{e as t};

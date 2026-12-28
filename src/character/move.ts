@@ -29,7 +29,7 @@ export function createMove(kit: Kit): Move | null {
   let hv = 0, sgn = 1, bk = false, stag = 0, lvx = 0, lvz = 0, wasE = false, fresh = true, ax = 0, az = 0, warp = 1, sq = 0, sqv = 0, peak = 0, kind = 0, tgo = 1, tick = 0, still = 0, slope = 0, spinW = 0, since = 0, rush = 0, throwW = 0, throwL = .3, rough = 0, roughV = 0, rside = 0, y0 = 0, y1 = 0, arc = 0, len = 1, gone = 0, tdir = 0, rx = 0, ry = 0, rz = 0, grace = 0;
   /** 按早了先记着的跳和起飞（剩几秒）、蹲起的速度、头顶有没有东西、停步时身体落在胶囊后面多少、停步那段的几个比例 */
   let up1 = 0, off0 = 0, offR = 0, jb = 0, eb = 0, crv = 0, roof = 0, lag = 0, lagM = 0, r0 = 1, kap = 1, up2 = 0, first = 0, /* 翻滚：按早了记着的、滚完歇多久 */ rb = 0, rcd = 0, /* 入滚时站着的程度 */ sunk = 0, /* 走着横挪了多久、往哪边 */ lat = 0, latS = 0; const from = newPose(); const push = new Push(rig), knob = (): number => kit.ctx.tuning['角色.出手后不减速']?.value ?? 1;
-  kit.ctx.tuning['角色.出手后不减速'] ??= { value: 1, min: 0, max: 1, label: '冲刺中点射，出手后马上回到全速' }; // 按住蓄力的照旧限速
+  kit.ctx.tuning['角色.出手后不减速'] ??= { value: 1, min: 0, max: 1, label: '달리며 쏘면 발사 후 바로 전속력' }; // 按住蓄力的照旧限速
   const go = (n: St, hl: number) => { st = n; since = first = 0; cut(hl); }, enter = (n: St, c: number, t: number, m: boolean, hl: number) => { ci = c; tc = t0 = t; mir = m; go(n, hl); };
   const cyc = (x: number) => x - Math.round(x), ph = () => { phase = phaseAt(one[ci], tc) + (mir ? .5 : 0); phase -= Math.floor(phase); };
   /** 在窗口里挑一帧（连同左右镜像），双脚的位置和现在最接近 */

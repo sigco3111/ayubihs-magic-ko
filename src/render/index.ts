@@ -42,8 +42,8 @@ export function create(ctx: Ctx): Render & { bakeEnv(): void; layers: LayerInfo[
   // 调节面板：直接改 tune 里的数，下一帧生效
   const knob = (k: string, label: string, min: number, max: number) => { const o = { min, max, label } as unknown as { value: number }; Object.defineProperty(o, 'value', { get: () => tune[k], set: (x: number) => { tune[k] = x; }, enumerable: true }); (ctx.tuning as Record<string, unknown>)['画面.' + k] = o; };
   // 大招会把 tune.grey 按比例压暗（spells/ult.ts），所以旋钮记玩家自己定的数，改的时候保住当时的比例，天亮回来才对得上
-  { let mine = tune.grey; (ctx.tuning as Record<string, unknown>)['画面.grey'] = { min: .04, max: .3, label: '整体亮度', get value() { return mine; }, set value(x: number) { tune.grey *= x / mine; mine = x; } }; }
-  knob('fog', '雾的浓度', 0, .02); knob('bloom', '泛光', 0, .2); knob('grain', '颗粒', 0, .06); knob('sharp', '锐化', 0, 1.5); knob('sun', '西边余晖强度', 0, 4); knob('wet', '路面湿度', 0, 1);
+  { let mine = tune.grey; (ctx.tuning as Record<string, unknown>)['画面.grey'] = { min: .04, max: .3, label: '전체 밝기', get value() { return mine; }, set value(x: number) { tune.grey *= x / mine; mine = x; } }; }
+  knob('fog', '안개 농도', 0, .02); knob('bloom', '블룸', 0, .2); knob('grain', '그레인', 0, .06); knob('sharp', '선명도', 0, 1.5); knob('sun', '서쪽 노을 세기', 0, 4); knob('wet', '노면 습도', 0, 1);
 
   // 缓冲
   const rt = (o: THREE.RenderTargetOptions = {}) => { const t = new THREE.WebGLRenderTarget(4, 4, { type: HF, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, generateMipmaps: false, ...o }); t.texture.colorSpace = THREE.NoColorSpace; return t; };

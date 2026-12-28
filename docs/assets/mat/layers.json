@@ -1,0 +1,1197 @@
+[
+{
+"name": "concrete_wall",
+"file": "concrete_wall",
+"metres": 2.4,
+"mat": "concrete",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f2f0ea",
+"e6e8ea",
+"f7f3e8",
+"dcdedf",
+"eeeae0",
+"d2d3d2",
+"e9e4da"
+]
+},
+{
+"name": "concrete_rough",
+"file": "concrete_rough",
+"metres": 2.0,
+"mat": "concrete",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f2f0ea",
+"e6e8ea",
+"f7f3e8",
+"dcdedf",
+"eeeae0",
+"d2d3d2",
+"e9e4da"
+]
+},
+{
+"name": "concrete_broken",
+"file": "concrete_broken",
+"metres": 0.8,
+"mat": "concrete",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f2f0ea",
+"e6e8ea",
+"f7f3e8",
+"dcdedf",
+"eeeae0",
+"d2d3d2",
+"e9e4da"
+]
+},
+{
+"name": "tile_white",
+"file": "tile_white",
+"metres": 1.2,
+"mat": "tile",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f4efe2",
+"e4e8ea",
+"f0e6d6",
+"d6dadb",
+"f7f7f2",
+"dfe6e2",
+"cfc9bd"
+]
+},
+{
+"name": "tile_beige",
+"file": "tile_beige",
+"metres": 1.2,
+"mat": "tile",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f0dcc0",
+"d8c8b4",
+"c8b8a0",
+"e8d4c8",
+"b8a890",
+"d0d0c8",
+"a89880"
+]
+},
+{
+"name": "tile_brown",
+"file": "tile_brown",
+"metres": 1.2,
+"mat": "tile",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"d89878",
+"a0a0a8",
+"c8b090",
+"988078",
+"8890a0",
+"e0b898",
+"787070"
+]
+},
+{
+"name": "brick",
+"file": "brick",
+"metres": 2.4,
+"mat": "brick",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"d8c0b0",
+"b09890",
+"e8d0b8",
+"a8a0a0",
+"c89880",
+"908078",
+"e0c8a8"
+]
+},
+{
+"name": "plaster",
+"file": "plaster",
+"metres": 2.4,
+"mat": "concrete",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f2e8d4",
+"dcdcd8",
+"e8dccc",
+"c8ccc8",
+"ead8cc",
+"b8b4ac",
+"d4dce0"
+]
+},
+{
+"name": "metal_panel",
+"file": "metal_panel",
+"metres": 2.4,
+"mat": "steel",
+"metal": 0.35,
+"rough": 1,
+"palette": [
+"ffffff",
+"55585c",
+"d8d4c8",
+"3a3b3e",
+"a8adb2",
+"6e5f50",
+"e6e6e2",
+"7f868c"
+]
+},
+{
+"name": "metal_galv",
+"file": "metal_galv",
+"metres": 1.0,
+"mat": "steel",
+"metal": 0.85,
+"rough": 1,
+"palette": [
+"ffffff",
+"f0f2f4",
+"d8dadc",
+"e8e8e4",
+"c8cacc",
+"f4f4f0",
+"b8babc",
+"dcdcd8"
+]
+},
+{
+"name": "metal_painted",
+"file": "metal_painted",
+"metres": 1.5,
+"mat": "steel",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"3c4a44",
+"c9a227",
+"a02c24",
+"2c3e58",
+"4a4c4f",
+"d8cfb8",
+"6b7378"
+]
+},
+{
+"name": "metal_rust",
+"file": "metal_rust",
+"metres": 1.5,
+"mat": "steel",
+"metal": 0.15,
+"rough": 1,
+"palette": [
+"ffffff",
+"f2f0ea",
+"e6e8ea",
+"f7f3e8",
+"dcdedf",
+"eeeae0",
+"d2d3d2",
+"e9e4da"
+]
+},
+{
+"name": "rebar",
+"file": "rebar",
+"metres": 0.25,
+"mat": "steel",
+"metal": 0.35,
+"rough": 1,
+"palette": [
+"ffffff",
+"f2f0ea",
+"e6e8ea",
+"f7f3e8",
+"dcdedf",
+"eeeae0",
+"d2d3d2",
+"e9e4da"
+]
+},
+{
+"name": "asphalt",
+"file": "asphalt",
+"metres": 2.5,
+"mat": "asphalt",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f2f0ea",
+"e6e8ea",
+"f7f3e8",
+"dcdedf",
+"eeeae0",
+"d2d3d2",
+"e9e4da"
+]
+},
+{
+"name": "asphalt_marking",
+"file": "asphalt_marking",
+"metres": 2.5,
+"mat": "asphalt",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f4f2ec",
+"e8e6e0",
+"fafaf6",
+"e0a820",
+"f0f0ea",
+"dcdad4",
+"e8b030"
+]
+},
+{
+"name": "paving",
+"file": "paving",
+"metres": 2.0,
+"mat": "concrete",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"e8e0d8",
+"d0d0d0",
+"f0e8e0",
+"c0b8b0",
+"d8c0b0",
+"e0e0e0",
+"b0b0b0"
+]
+},
+{
+"name": "kerb_granite",
+"file": "kerb_granite",
+"metres": 1.0,
+"mat": "concrete",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f2f0ea",
+"e6e8ea",
+"f7f3e8",
+"dcdedf",
+"eeeae0",
+"d2d3d2",
+"e9e4da"
+]
+},
+{
+"name": "roof_membrane",
+"file": "roof_membrane",
+"metres": 3.0,
+"mat": "concrete",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"b8c8bc",
+"d8d8d4",
+"98a8a0",
+"e8e4dc",
+"c0c4c4",
+"a8b8b0",
+"d0ccc4"
+]
+},
+{
+"name": "wood",
+"file": "wood",
+"metres": 1.8,
+"mat": "wood",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"c8a888",
+"988070",
+"e0c8a8",
+"786058",
+"b89878",
+"d8d0c8",
+"605048"
+]
+},
+{
+"name": "plastic",
+"file": "plastic",
+"metres": 1.0,
+"mat": "plastic",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"9a9c9e",
+"26282a",
+"b02a26",
+"2a4c8c",
+"d8b020",
+"2e7048",
+"d8ccb4"
+]
+},
+{
+"name": "rubber",
+"file": "rubber",
+"metres": 0.8,
+"mat": "plastic",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f2f0ea",
+"e6e8ea",
+"f7f3e8",
+"dcdedf",
+"eeeae0",
+"d2d3d2",
+"e9e4da"
+]
+},
+{
+"name": "car_paint",
+"file": "car_paint",
+"metres": 1.0,
+"mat": "car",
+"metal": 0.25,
+"rough": 1,
+"palette": [
+"f4f4f2",
+"0b0c0e",
+"a4a8ac",
+"3c4044",
+"14203c",
+"7c1418",
+"1c2c34",
+"d8d4c8"
+]
+},
+{
+"name": "interior_wall",
+"file": "interior_wall",
+"metres": 2.4,
+"mat": "concrete",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f0e8d8",
+"e0e4e4",
+"d8c8b0",
+"c8d0cc",
+"e8d8d0",
+"b0a898",
+"f8f4ec"
+]
+},
+{
+"name": "interior_floor",
+"file": "interior_floor",
+"metres": 1.8,
+"mat": "wood",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"c0a890",
+"908880",
+"d8c8b0",
+"a09890",
+"e0d8d0",
+"787068",
+"b8a088"
+]
+},
+{
+"name": "interior_ceiling",
+"file": "interior_ceiling",
+"metres": 3.0,
+"mat": "concrete",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f2f0ea",
+"e6e8ea",
+"f7f3e8",
+"dcdedf",
+"eeeae0",
+"d2d3d2",
+"e9e4da"
+]
+},
+{
+"name": "shutter",
+"file": "shutter",
+"metres": 1.2,
+"mat": "steel",
+"metal": 0.2,
+"rough": 1,
+"palette": [
+"ffffff",
+"d8d0c0",
+"a8b0b4",
+"88928c",
+"e8e4dc",
+"6c7478",
+"c8b8a0",
+"9098a4"
+]
+},
+{
+"name": "fabric",
+"file": "fabric",
+"metres": 0.6,
+"mat": "fabric",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"2c4a38",
+"8c2820",
+"24304c",
+"d0c4a8",
+"303032",
+"a8622c",
+"6c7070"
+]
+},
+{
+"name": "signage",
+"file": "signage",
+"metres": 1.0,
+"mat": "plastic",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff"
+],
+"uv": "atlas",
+"note": "TEXCOORD_0 直接写图集坐标 0..1（不是米），v 向下。每块招牌挑一个 cells 里的格子，长宽比照 aspect 做，别拉伸。亮度由 COLOR_0.b 控制",
+"cells": [
+{
+"id": 0,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.0,
+"v0": 0.0,
+"u1": 0.0625,
+"v1": 0.25
+},
+{
+"id": 1,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.0625,
+"v0": 0.0,
+"u1": 0.125,
+"v1": 0.25
+},
+{
+"id": 2,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.125,
+"v0": 0.0,
+"u1": 0.1875,
+"v1": 0.25
+},
+{
+"id": 3,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.1875,
+"v0": 0.0,
+"u1": 0.25,
+"v1": 0.25
+},
+{
+"id": 4,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.25,
+"v0": 0.0,
+"u1": 0.3125,
+"v1": 0.25
+},
+{
+"id": 5,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.3125,
+"v0": 0.0,
+"u1": 0.375,
+"v1": 0.25
+},
+{
+"id": 6,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.375,
+"v0": 0.0,
+"u1": 0.4375,
+"v1": 0.25
+},
+{
+"id": 7,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.4375,
+"v0": 0.0,
+"u1": 0.5,
+"v1": 0.25
+},
+{
+"id": 8,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.5,
+"v0": 0.0,
+"u1": 0.5625,
+"v1": 0.25
+},
+{
+"id": 9,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.5625,
+"v0": 0.0,
+"u1": 0.625,
+"v1": 0.25
+},
+{
+"id": 10,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.625,
+"v0": 0.0,
+"u1": 0.6875,
+"v1": 0.25
+},
+{
+"id": 11,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.6875,
+"v0": 0.0,
+"u1": 0.75,
+"v1": 0.25
+},
+{
+"id": 12,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.75,
+"v0": 0.0,
+"u1": 0.8125,
+"v1": 0.25
+},
+{
+"id": 13,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.8125,
+"v0": 0.0,
+"u1": 0.875,
+"v1": 0.25
+},
+{
+"id": 14,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.875,
+"v0": 0.0,
+"u1": 0.9375,
+"v1": 0.25
+},
+{
+"id": 15,
+"kind": "vertical",
+"aspect": 0.25,
+"u0": 0.9375,
+"v0": 0.0,
+"u1": 1.0,
+"v1": 0.25
+},
+{
+"id": 16,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.0,
+"v0": 0.25,
+"u1": 0.25,
+"v1": 0.3125
+},
+{
+"id": 17,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.25,
+"v0": 0.25,
+"u1": 0.5,
+"v1": 0.3125
+},
+{
+"id": 18,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.5,
+"v0": 0.25,
+"u1": 0.75,
+"v1": 0.3125
+},
+{
+"id": 19,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.75,
+"v0": 0.25,
+"u1": 1.0,
+"v1": 0.3125
+},
+{
+"id": 20,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.0,
+"v0": 0.3125,
+"u1": 0.25,
+"v1": 0.375
+},
+{
+"id": 21,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.25,
+"v0": 0.3125,
+"u1": 0.5,
+"v1": 0.375
+},
+{
+"id": 22,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.5,
+"v0": 0.3125,
+"u1": 0.75,
+"v1": 0.375
+},
+{
+"id": 23,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.75,
+"v0": 0.3125,
+"u1": 1.0,
+"v1": 0.375
+},
+{
+"id": 24,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.0,
+"v0": 0.375,
+"u1": 0.25,
+"v1": 0.4375
+},
+{
+"id": 25,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.25,
+"v0": 0.375,
+"u1": 0.5,
+"v1": 0.4375
+},
+{
+"id": 26,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.5,
+"v0": 0.375,
+"u1": 0.75,
+"v1": 0.4375
+},
+{
+"id": 27,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.75,
+"v0": 0.375,
+"u1": 1.0,
+"v1": 0.4375
+},
+{
+"id": 28,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.0,
+"v0": 0.4375,
+"u1": 0.25,
+"v1": 0.5
+},
+{
+"id": 29,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.25,
+"v0": 0.4375,
+"u1": 0.5,
+"v1": 0.5
+},
+{
+"id": 30,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.5,
+"v0": 0.4375,
+"u1": 0.75,
+"v1": 0.5
+},
+{
+"id": 31,
+"kind": "horizontal",
+"aspect": 4.0,
+"u0": 0.75,
+"v0": 0.4375,
+"u1": 1.0,
+"v1": 0.5
+},
+{
+"id": 32,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.0,
+"v0": 0.5,
+"u1": 0.125,
+"v1": 0.625
+},
+{
+"id": 33,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.125,
+"v0": 0.5,
+"u1": 0.25,
+"v1": 0.625
+},
+{
+"id": 34,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.25,
+"v0": 0.5,
+"u1": 0.375,
+"v1": 0.625
+},
+{
+"id": 35,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.375,
+"v0": 0.5,
+"u1": 0.5,
+"v1": 0.625
+},
+{
+"id": 36,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.5,
+"v0": 0.5,
+"u1": 0.625,
+"v1": 0.625
+},
+{
+"id": 37,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.625,
+"v0": 0.5,
+"u1": 0.75,
+"v1": 0.625
+},
+{
+"id": 38,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.75,
+"v0": 0.5,
+"u1": 0.875,
+"v1": 0.625
+},
+{
+"id": 39,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.875,
+"v0": 0.5,
+"u1": 1.0,
+"v1": 0.625
+},
+{
+"id": 40,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.0,
+"v0": 0.625,
+"u1": 0.125,
+"v1": 0.75
+},
+{
+"id": 41,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.125,
+"v0": 0.625,
+"u1": 0.25,
+"v1": 0.75
+},
+{
+"id": 42,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.25,
+"v0": 0.625,
+"u1": 0.375,
+"v1": 0.75
+},
+{
+"id": 43,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.375,
+"v0": 0.625,
+"u1": 0.5,
+"v1": 0.75
+},
+{
+"id": 44,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.5,
+"v0": 0.625,
+"u1": 0.625,
+"v1": 0.75
+},
+{
+"id": 45,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.625,
+"v0": 0.625,
+"u1": 0.75,
+"v1": 0.75
+},
+{
+"id": 46,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.75,
+"v0": 0.625,
+"u1": 0.875,
+"v1": 0.75
+},
+{
+"id": 47,
+"kind": "square",
+"aspect": 1.0,
+"u0": 0.875,
+"v0": 0.625,
+"u1": 1.0,
+"v1": 0.75
+},
+{
+"id": 48,
+"kind": "fascia",
+"aspect": 8.0,
+"u0": 0.0,
+"v0": 0.75,
+"u1": 0.5,
+"v1": 0.8125
+},
+{
+"id": 49,
+"kind": "fascia",
+"aspect": 8.0,
+"u0": 0.5,
+"v0": 0.75,
+"u1": 1.0,
+"v1": 0.8125
+},
+{
+"id": 50,
+"kind": "fascia",
+"aspect": 8.0,
+"u0": 0.0,
+"v0": 0.8125,
+"u1": 0.5,
+"v1": 0.875
+},
+{
+"id": 51,
+"kind": "fascia",
+"aspect": 8.0,
+"u0": 0.5,
+"v0": 0.8125,
+"u1": 1.0,
+"v1": 0.875
+},
+{
+"id": 52,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.0,
+"v0": 0.875,
+"u1": 0.0625,
+"v1": 1.0
+},
+{
+"id": 53,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.0625,
+"v0": 0.875,
+"u1": 0.125,
+"v1": 1.0
+},
+{
+"id": 54,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.125,
+"v0": 0.875,
+"u1": 0.1875,
+"v1": 1.0
+},
+{
+"id": 55,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.1875,
+"v0": 0.875,
+"u1": 0.25,
+"v1": 1.0
+},
+{
+"id": 56,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.25,
+"v0": 0.875,
+"u1": 0.3125,
+"v1": 1.0
+},
+{
+"id": 57,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.3125,
+"v0": 0.875,
+"u1": 0.375,
+"v1": 1.0
+},
+{
+"id": 58,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.375,
+"v0": 0.875,
+"u1": 0.4375,
+"v1": 1.0
+},
+{
+"id": 59,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.4375,
+"v0": 0.875,
+"u1": 0.5,
+"v1": 1.0
+},
+{
+"id": 60,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.5,
+"v0": 0.875,
+"u1": 0.5625,
+"v1": 1.0
+},
+{
+"id": 61,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.5625,
+"v0": 0.875,
+"u1": 0.625,
+"v1": 1.0
+},
+{
+"id": 62,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.625,
+"v0": 0.875,
+"u1": 0.6875,
+"v1": 1.0
+},
+{
+"id": 63,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.6875,
+"v0": 0.875,
+"u1": 0.75,
+"v1": 1.0
+},
+{
+"id": 64,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.75,
+"v0": 0.875,
+"u1": 0.8125,
+"v1": 1.0
+},
+{
+"id": 65,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.8125,
+"v0": 0.875,
+"u1": 0.875,
+"v1": 1.0
+},
+{
+"id": 66,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.875,
+"v0": 0.875,
+"u1": 0.9375,
+"v1": 1.0
+},
+{
+"id": 67,
+"kind": "poster",
+"aspect": 0.5,
+"u0": 0.9375,
+"v0": 0.875,
+"u1": 1.0,
+"v1": 1.0
+}
+]
+},
+{
+"name": "screen",
+"file": "screen",
+"metres": 1.0,
+"mat": "glass",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff"
+],
+"uv": "unit",
+"note": "TEXCOORD_0 在整块屏上从左上 (0,0) 到右下 (1,1)；种子选节目；内容按 now 播放，长宽比由着色器自动裁切"
+},
+{
+"name": "window_interior",
+"file": "window_interior",
+"metres": 1.0,
+"mat": "glass",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff",
+"ffffff"
+],
+"note": "只给 glass 材质用：窗后假室内按世界坐标分间（一层 3.8 米，以上每层 3.2 米）。玻璃写其他层号则是普通深色玻璃，没有假室内"
+},
+{
+"name": "soil",
+"file": "soil",
+"metres": 2.0,
+"mat": "soil",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f2f0ea",
+"e6e8ea",
+"f7f3e8",
+"dcdedf",
+"eeeae0",
+"d2d3d2",
+"e9e4da"
+]
+},
+{
+"name": "blank",
+"file": "blank",
+"metres": 1.0,
+"mat": "concrete",
+"metal": 0,
+"rough": 1,
+"palette": [
+"ffffff",
+"f2f0ea",
+"e6e8ea",
+"f7f3e8",
+"dcdedf",
+"eeeae0",
+"d2d3d2",
+"e9e4da"
+]
+}
+]

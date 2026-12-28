@@ -1,0 +1,1 @@
+{"name":"st_portal_s","glb":"..\\station\\st_portal_s.glb","size":[15.12,27.3,24.14],"protos":{"house":{"mesh":"house","kind":"core","mat":"concrete","half":[7.56,13.65,12.07],"mass":20000,"toughness":99.0,"collider":"box","chunks":[],"lod":"house_l"}},"pieces":[{"p":"house","t":[0.0,13.65,-11.99],"floor":0,"anchored":true}],"links":[]}

@@ -1,174 +1,97 @@
-# Ayubihs Magic
+# 아유비즈 매직 | Ayubihs Magic
 
-**By [YOLOW92](https://github.com/YOLOW92)** · [中文说明](README.zh-CN.md)
+시부야 교차로를 마법으로 통째로 부수고, R을 누르고 있으면 부순 것이 스스로 다시 서는 브라우저 샌드박스입니다. 레벨도, 적도, 점수도 없습니다. 마음에 드는 건물을 무너뜨리고, 되돌리고, 다시 무너뜨리면 됩니다.
 
-A Shibuya crossing you can tear down with magic, then hold R and watch it put itself back together. It runs in the browser.
+[YOLOW92의 원작](https://github.com/YOLOW92/ayubihs-magic)을 바탕으로 한 **비공식 한국어판**입니다. 원문 README는 [README.en.md](README.en.md)에, 원작의 중국어 README는 [README.zh-CN.md](README.zh-CN.md)에 그대로 두었습니다.
 
-**[Play it here](https://yolow92.github.io/ayubihs-magic/)** (desktop Chrome or Edge, a real graphics card, about 170 MB on the first visit)
+![한국어판 실행 화면: 그래픽 가속이 꺼진 환경에서 표시되는 한국어 안내](ayubihs-magic-ko-pc.png)
 
-**[Download for Windows](https://github.com/YOLOW92/ayubihs-magic/releases/latest/download/ayubihs-magic-windows.zip)** (264 MB zip: extract it all, double-click `启动.bat`, nothing to install)
+한국어판을 PC 폭(1280×800)에서 실제로 열어 촬영한 화면입니다. 이 테스트 환경에는 GPU가 없어서 게임이 "그래픽 가속을 켜 달라"는 안내 화면을 한국어로 띄웠습니다. 실제 그래픽카드가 있는 데스크톱 Chrome·Edge에서 열면 원작과 같은 시부야 거리와 마법이 나옵니다.
 
-![The street at the start, with the YOLOW92 billboard](media/opening.jpg)
+**처음 방문 시 약 170MB를 내려받습니다.** 데스크톱 Chrome이나 Edge, 실제 그래픽카드가 필요합니다.
 
-It is dusk, the rain has just stopped, and you are a mage with short pink hair and a loose tie. There are no levels, no enemies and no score. Knock down whatever you like.
+## 게임 소개
 
-**About the name.** *Ayubihs* is *shibuya* spelled backwards, which is what the R key does: it runs the street backwards in time.
+- 비에 젖은 시부야 교차로, 해질녘. 마법사가 되어 원하는 것을 부수면 됩니다.
+- 이름의 유래: *Ayubihs*는 *shibuya*를 거꾸로 쓴 것입니다. R 키가 하는 일(거리와 시간을 거꾸로 돌리기)과 같은 말장난입니다.
+- 교차로의 작은 건물 세 채뿐 아니라 14·12·11층짜리 세 타워도 완전히 무너집니다. 타워 한 채는 기둥·슬래브·전단벽·계단을 따로 만든 약 2,000~2,700개 부품으로 조립돼 있고, 층별로 차례로 내려앉습니다.
 
-| | |
-|---|---|
-| ![Fire Blast against a building](media/blast.jpg) | ![Frostbreak, a frozen street corner shattering](media/frostbreak.jpg) |
-| ![Meteor](media/meteor.jpg) | ![The station taking a hit](media/station.jpg) |
-| ![A tower coming down floor by floor](media/tower.jpg) | ![The lead character](media/hero.jpg) |
+## 아홉 가지 마법
 
-All pictures are straight from the game, 1080p, high quality. 
+| 키 | 마법 | 하는 일 |
+| --- | --- | --- |
+| 1 | 폭염 (Fire Blast) | 압축한 불덩이를 던져 착탄점에서 터뜨립니다. 유리가 고리 모양으로 밖으로 깨지고, 망가진 차에도 불이 붙습니다. 누르고 있으면 두 배까지 커집니다 |
+| 2 | 지진 균열 (Earthsplitter) | 땅을 내리쳐 조준점 쪽으로 균열을 보냅니다. 건물 아래로 보내면 기둥이 줄줄이 무너집니다 |
+| 3 | 인력 (Gravity) | 누르면 빛이 휘고 물건이 떠올라 한 덩어리로 모입니다. 놓으면 던집니다 |
+| 4 | 낙뢰 (Lightning) | 거리가 하얗게 번쩍이고 잠시 뒤 천둥이 옵니다. 근처 가로등이 꺼집니다 |
+| 5 | 광풍 (Gale) | 누르고 있으면 회오리가 조준점을 따라갑니다. 놓으면 실어 온 것을 내던집니다 |
+| 6 | 한파 (Cold Snap) | 서리가 땅과 벽을 타고 번집니다. 얼어붙은 것은 한 대면 부서집니다 |
+| 7 | 불 회오리 (Fire Tornado) | 불과 바람. 누르고 있으면 지나가는 차를 태우고 검게 만들며 들어 올립니다 |
+| 8 | 빙결 파성 (Frostbreak) | 길모퉁이를 통째로 얼리고, 한 박자 뒤 한 방에 부숩니다 |
+| 9 | 운석 (Meteor) | 가장 큰 마법. 멀리 서세요 |
 
-## Technical highlights
+처음에는 앞 건물에 폭염을 몇 발 날리고, 2번으로 기둥을 찢은 뒤, 무너지면 R을 눌러 보세요.
 
-**A rigid body engine written for this game.** Every collision, slide and pile of rubble is worked out by a C++ engine built from scratch, with no third-party physics code in it (the contact solver follows the approach of Erin Catto's published Soft Step). It compiles to WebAssembly, uses SIMD and up to 8 threads, and is only a little over 100 KB.
-- On high quality, on a CPU with more than four logical cores, up to 4,200 pieces can be moving at once, and up to 6,500 can exist in total, counting the ones that have settled. Those are ceilings; slower machines get fewer.
-- Given the same input and the same settings, the engine produces bit-for-bit identical results on 1, 2, 8 or 16 threads. In actual play the game adjusts the piece limit and the time step to suit your machine, so no two sessions are exactly alike.
-- In the automated tests, 12,000 small balls (5 to 10 cm in radius) are fired at a 10 cm wall at 60 m/s and none gets through, a stack of twenty crates stays up, and a brick wall nobody touches does not fall over on its own.
-- The source is in `lab/physics/custom/src`. If the engine cannot start, the game falls back to [Rapier](https://rapier.rs/) on its own.
+## 조작
 
-**Buildings fall because of their weight, not because of an animation.** Every column carries its share of the floors above. Break one and the load shifts to the rest; an overloaded column gives way within two seconds, so they go row by row until everything above comes down. A purpose-built crushing model drives those few seconds of descent, and the debris is handed to the rigid body engine. The broken edges show concrete, rebar and rooms.
-- It is not only the three small buildings at the crossing. The three towers, 14, 12 and 11 storeys tall, can now come down completely too. Each is assembled from roughly 2,000 to 2,700 parts, with separate columns, slabs, shear walls and stairs, and collapses floor by floor.
+| 키 | 동작 |
+| --- | --- |
+| 왼쪽 마우스 버튼 | 마법 사용. 일부는 누르고 있어야 충전되거나 계속 나갑니다 |
+| 1~9, 마우스 휠 | 마법 바꾸기 |
+| W A S D, Shift | 걷기, 달리기 |
+| 스페이스 | 점프 |
+| Q | 이동 방향으로 구르기 |
+| E | 누르고 있으면 떠오르기 |
+| R | 누르고 있으면 시간 역행 |
+| Backspace | 거리 전체를 원래대로 |
+| Tab | 조절 패널 |
+| H | 인터페이스 숨기기(사진용) |
+| F11 | 전체 화면 |
+| Esc | 일시정지 |
 
-**Hold R and all of it runs backwards.** This is not a recording. The physics saves keyframes and logs every change as it goes, and rewinding undoes them from the last entry back. Effects are functions of time, so when time runs backwards, so do they. Sound and music do the same. Let go, and the simulation carries on from that moment. An automated check brings a building down, rewinds to the start, and fails if any piece is even 1 mm out of place.
+## 구현된 시스템
 
-**There are real rooms behind the walls.** Blow a hole in a tower and you find offices, meeting rooms, storerooms, machine rooms, toilets, shop floors, corridors and stairwells. The first three floors are the most furnished; the upper floors are still waiting for tenants. Look out of a window from inside and you see the actual street.
+- **이 게임을 위해 쓴 강체 엔진**: 충돌·미끄러짐·잔해 더미를 모두 자체 C++ 엔진이 계산합니다(접촉 솔버는 Erin Catto가 공개한 Soft Step 방식을 따릅니다). WebAssembly로 컴파일되고 SIMD와 최대 8스레드를 쓰며 크기는 100KB 남짓입니다. 높은 화질에서 논리 코어가 4개를 넘는 CPU라면 동시에 최대 4,200개 파편이 움직이고, 정지한 것까지 6,500개가 존재할 수 있습니다. 같은 입력·같은 설정이면 스레드 수가 1·2·8·16이어도 비트 단위로 같은 결과가 나옵니다. 엔진이 뜨지 않으면 [Rapier](https://rapier.rs/)로 자동 대체합니다.
+- **무게 때문에 무너지는 건물**: 기둥마다 위층의 하중이 실려 있습니다. 하나가 부러지면 하중이 나머지로 옮겨 가고, 과부하된 기둥은 2초 안에 버티지 못합니다. 그래서 한 줄씩 무너져 위층 전체가 내려옵니다. 이 몇 초의 낙하를 위한 압괴 모델이 따로 있고, 그 뒤는 강체 엔진이 이어받습니다.
+- **벽 뒤에 진짜 방**: 타워에 구멍을 내면 사무실·회의실·창고·기계실·화장실·매장·복도·계단이 나옵니다. 아래 세 층은 가구가 가장 많고 위층은 아직 세입자를 기다립니다. 창밖으로는 실제 거리가 보입니다.
+- **R로 되돌리기**: 녹화 영상이 아닙니다. 물리는 키프레임을 저장하고 모든 변화를 기록해 두었다가 마지막 항목부터 되돌립니다. 효과·소리·음악도 시간의 함수라 함께 거꾸로 갑니다. 손을 떼면 그 시점부터 시뮬레이션이 이어집니다.
+- **불·연기·먼지·빛**: 이 게임을 위해 쓴 유체 솔버로 화염과 연기를 미리 계산해 볼륨과 이미지 시퀀스로 담았습니다. 큰 화염구는 온도에 따라 색이 달라집니다(과노출된 중심, 어두운 붉은 가장자리, 식으면 검은 연기). 붕괴 먼지는 옆 건물을 돌아 흘러내립니다.
+- **캐릭터**: 짧은 분홍 머리, 검은 초커, 흰 반팔 셔츠에 네이비 줄무늬 넥타이, 하늘색 체크 주름치마, 흰 니삭스, 검은 로퍼. 치마와 머리는 실시간으로 흔들리며 바람과 폭풍에 반응합니다.
 
-**A new lead character.** Short pink hair, a black choker, a white short-sleeved shirt with a navy striped tie, a light blue plaid pleated skirt, white knee socks and black loafers. The skirt and hair are simulated live and react to movement, wind and blast waves. The head and hairstyle come from Selunae by Muhammed Ismayil (BlenderKit, CC0), with a new hair colour, fewer polygons and other changes listed in [CREDITS.md](CREDITS.md). The clothes are generated by scripts.
+## 한국어판에서 바꾼 것
 
-**Fire, smoke, dust and light.** Fire and smoke were simulated with a fluid solver written for this game (`assets-src/fx`), packed as small volumes and image sequences, and lit in the scene. The big fireballs get their colour from temperature: an overexposed core, dull red edges, black smoke once it cools. Dust from a collapse finds its way around the neighbouring buildings and rolls down the street. Up to 192 dynamic lights can be active at once, and each pixel only computes the 8 brightest near it.
+- 아홉 마법의 이름과 설명, 일시정지 화면과 키 안내, 조절 패널(화질·프레임 표시·기본값 복구), 로딩 단계 문구, 그래픽 가속 안내문, 시간 역행 안내, 화면의 초 단위 표기, 사운드·화면 조절 항목 이름을 한국어로 옮겼습니다.
+- 조절 패널의 내부 키(`时间.流速` 등)는 저장된 설정과 맞물려 있어 그대로 두고, 화면에 보이는 이름표만 번역했습니다. 기존에 저장된 설정과 진행이 그대로 이어집니다.
+- UI 글꼴 스택에 한국어(Noto Sans KR)를 넣고, 게임에 나오는 글자만 골라 만든 서브셋(두 굵기, 합계 약 334KB)을 HTML에 내장했습니다.
+- 원작의 Windows 실행 파일 배포는 이 저장소에 넣지 않았습니다. 웹 빌드만 배포합니다.
 
-**Fixed for Windows, on Windows.** Some problems only show up there:
-- When a thread "naps for a moment", Windows makes it 15.6 ms, almost a whole frame. Threads now wake each other directly, which takes about 0.02 ms.
-- Browsers on Windows allow a shader 16 textures at a time. Go over that and the ground disappears. Every shader now stays within 16.
-- Whenever the code or assets change, GitHub plays the game on real Windows in Chrome and Edge and checks shaders, textures and errors. Those machines have no graphics card, so this tests whether it works, not how fast it runs.
+## 실행과 빌드
 
-## How it was made
-
-**Ayubihs Magic was designed and directed by YOLOW92. The code and assets were developed with Claude Opus 5.6. From the first chat about the idea to going live took about 24 hours.**
-
-I set the direction: what to build, how real it had to look, what was wrong. Opus 5.6 did the hands-on work, running many subtasks side by side. More than a hundred of them worked on effects, buildings, characters, the station, physics and music, and other subtasks then reviewed the results and sent them back for fixes.
-
-- **Models.** Most of the buildings, streets, station and mannequins are generated by Python scripts, not sculpted by hand. The human bodies start from a public CC0 base mesh, and the lead character's head comes from a public CC0 model.
-- **Blender.** Used to render the rooms behind the windows, bake the tree leaves, simulate the cloth folds of the rubbish bags, and preview models.
-- **Fire and smoke.** Computed first with a fluid simulation written for this game, then compressed into data the game can play back in real time.
-- **Physics.** Five approaches were tried and re-measured. The winner is a custom multithreaded solver in C++.
-- **Movement.** Public motion capture data, cut and stitched again, with nine sets of casting moves.
-- **Music.** All three tracks were written and synthesised in code.
-- **Testing.** Scripts pressed real keys and mouse buttons in a real browser, running the nine spells, the collapses and the rewind over and over, then the screenshots and frame times were checked.
-
-## The nine spells
-
-The in-game text is Chinese, so the names on screen are given too.
-
-| Key | Spell | What it does |
-|---|---|---|
-| 1 | Fire Blast 爆炎 | A ball of compressed fire that explodes where it lands. Glass breaks outward in rings. Hold to charge it to about twice the size. Wrecked cars go up as well |
-| 2 | Earthsplitter 地裂 | Slam the ground and a crack runs towards your crosshair. Send it under a building and the columns go row by row |
-| 3 | Gravity 引力 | Hold: light bends, loose things float up and gather in a ball. Release to throw it |
-| 4 | Lightning 落雷 | The whole street turns white, thunder follows a moment later, the lights nearby go out |
-| 5 | Gale 狂风 | Hold for a tornado that follows the crosshair. Release to fling what it carries |
-| 6 | Cold Snap 寒潮 | Frost creeps along the ground and walls. Whatever froze breaks at a touch |
-| 7 | Fire Tornado 火龙卷 | Fire plus wind. Hold it, and it burns, blackens and lifts cars along its way |
-| 8 | Frostbreak 冰封碎城 | Freeze a whole street corner, wait a beat, shatter it with one blow |
-| 9 | Meteor 陨石 | The biggest one. Stand back |
-
-A good first round: a few Fire Blasts at the building in front of you, then press 2 and tear through its base. When it is down, hold R.
-
-## Controls
-
-Click once to start.
-
-| Key | Action |
-|---|---|
-| Left mouse button | Cast. Some spells charge or keep going while held |
-| 1 to 9, mouse wheel | Choose a spell |
-| W A S D, Shift | Walk, run |
-| Space | Jump |
-| Q | Roll in the direction you are moving (forward if standing still) |
-| E (hold) | Hover for about three seconds, recovers on the ground |
-| **R (hold)** | **Rewind time.** Glass flies back into its frames, buildings rise out of the rubble. You stay in the present and can walk around while it happens. Let go and time continues from there |
-| Backspace | Reset the street |
-| Tab | Settings: slow motion, quality, spell strength, fog, wet ground, camera, volume |
-| H | Hide the interface for screenshots |
-| F11 | Full screen |
-| Esc | Pause |
-
-## Run it on your computer
-
-You need [Node.js](https://nodejs.org/) 22.12 or newer and a recent Chrome or Edge.
-
-```
-git clone https://github.com/YOLOW92/ayubihs-magic.git
-cd ayubihs-magic
+```sh
 npm install
-npm run dev
+npm run dev        # vite 개발 서버
+npm run build      # dist/ (public/ 에셋 약 300MB 포함)
+npx vite preview   # 빌드 결과 확인
 ```
 
-Then open the address it prints.
+`vite.config.ts`는 `base: './'`라서 GitHub Pages의 하위 경로에서 그대로 동작합니다. 이 저장소는 `dist/`를 `docs/`로 두고 Pages 루트로 배포합니다. 처음 로딩이 170MB 정도라 로컬 서버로 확인할 때도 시간이 걸립니다.
 
-For a build that loads faster (needs bash, so Linux, macOS or WSL):
+## 기술 상세
 
-```
-npm run build
-SLIM=1 tools/pack.sh . dist
-npx vite preview
-```
+- **스택**: TypeScript, three.js r188, vite, 자체 C++/WebAssembly 물리 엔진(+Rapier 대체 경로).
+- **구조**: `src/spells/`(마법 9종과 공용 킷), `src/destruction/`(압괴·역행), `src/render/`(재질·조명·품질·후처리), `src/ui/`(HUD·로딩·조절 패널), `src/city/`·`src/station/`(거리와 역), `src/character/`(조작·카메라), `lab/physics/custom/src`(물리 엔진 소스), `assets-src/`(에셋 생성 스크립트).
+- **에셋 파이프라인**: 건물·거리·역·마네킹 대부분을 Python 스크립트로 생성하고, 방 렌더링·나뭇잎 베이킹·옷 주름은 Blender로 처리했습니다. 화염·연기는 자체 유체 시뮬레이션 결과를 실시간 재생 가능한 데이터로 압축했습니다.
+- **품질 자동 조절**: `?q=` 파라미터나 조절 패널에서 자동·최고·높음·중간·낮음을 고릅니다. 낮음에서는 인형·역·일부 효과가 꺼집니다.
+- **성능 표시**: 프레임 수와 최저 프레임 시간(ms)을 패널에서 켤 수 있습니다.
 
-`tools/pack.sh` prepares the geometry ahead of time. If the `ktx` command from [KTX-Software](https://github.com/KhronosGroup/KTX-Software) is installed, it also converts two large effect textures. The game works without this step, it just loads more slowly.
+## 검증 범위
 
-`python3 tools/pages.py dist` serves the build the way GitHub Pages does.
+- 빌드 성공(약 305MB), 페이지 로드 시 페이지 오류·요청 실패 0건, 한국어 안내문 표시를 PC 폭에서 확인했습니다.
+- 이 환경은 GPU가 없어 WebGL2를 쓰지 못합니다. 그래서 거리·마법·붕괴·역행이 실제로 그려지는 모습과 성능은 여기서 확인하지 못했습니다. 그래픽카드가 있는 Chrome·Edge에서 확인해 주세요.
 
-Things you can add to the address: `?q=ultra`, `high`, `medium` or `low` sets the quality, `?scale=1` keeps native resolution, `?phys=old` switches physics from the default custom solver to Rapier.
+## 크레딧과 라이선스
 
-## Performance
-
-- On a test machine with a dedicated graphics card and only eight logical cores, 1080p, high quality, capped at 60 fps: a steady 60 fps when things are calm and an average of about 17 to 19 ms per frame while casting all nine spells in turn, with the odd frame reaching 50 ms. Loading from a local server takes about 15 seconds. Your machine will differ.
-- CPU cores matter a lot. More cores, smoother collapses.
-- A dedicated graphics card is recommended. Without one, choose low quality.
-- **Ultra** (极高) renders at up to 1.5 times the screen resolution and draws effects, reflections and shadows at higher precision. It is for strong graphics cards, and automatic quality never picks it.
-- If it stutters, press Tab, set the quality to medium or low, and reload the page. Low also turns off the station, the street mannequins, the newer effects and the detailed broken edges.
-- If the game says the browser is not using your graphics card, turn on graphics acceleration in the browser settings (`chrome://settings/system`) and restart it.
-
-## Known issues
-
-- Desktop only. Phones, tablets and touch screens do not work. Firefox and Safari have not been tested.
-- The interface is in Chinese only.
-- After Esc, Chrome refuses to capture the mouse again for about a second, so clicking "continue" right away can take a moment.
-- Dust is thick for a few seconds after a collapse and can hide what you cast into it.
-- The frame of a lightning strike is overexposed and the bolt itself is hard to see.
-- With the automatic quality setting, the picture can get softer during a collapse and sharpens again afterwards.
-- All six buildings around the crossing, including the three large towers, collapse completely. Buildings farther back are scenery and cannot be destroyed.
-- A few stairwell doors are blocked by a shop wall or shelves, so you have to blast your way in.
-- If you bring down several buildings in a row and hit the piece limit, small, distant pieces outside your view disappear first.
-- You can rewind about one minute.
-- When you aim high up, the camera gets close and the character fades to a dotted silhouette.
-
-## How it works
-
-- **Effects.** Explosions, fire, smoke, dust, frost and glass use my own shaders on three.js.
-- **Physics.** It runs in its own thread, separate from drawing. The custom engine and Rapier sit behind the same interface.
-- **Parallel loading.** Models and textures are unpacked in worker threads while the rest of the scene is being set up.
-- **Threads on GitHub Pages.** Shared memory needs two response headers that Pages does not send. A small service worker (`public/sw.js`) adds them. If that fails, the game runs on one thread.
-- **The place.** The skyline is based on open 3D city data of Shibuya. The buildings at the crossing, the signs and the station are made up, and generated by the scripts in `assets-src`.
-
-| Folder | Contents |
-|---|---|
-| `src` | The game |
-| `public` | Everything the game loads |
-| `assets-src` | Python scripts that generated the models, textures, effects, sounds and music. They are here to read and reuse. They need tools such as NumPy, Blender and ffmpeg, plus the original recordings and motion data, which are not included. Run them from the repository root, output paths differ per script |
-| `lab/physics/custom/src` | C++ source of the custom solver |
-| `tools` | Packing and a local test server |
-
-Comments in the code are in Chinese.
-
-## License
-
-- **Code:** [Apache License 2.0](LICENSE), see also [NOTICE](NOTICE).
-- **My own models, textures, effects, sounds and music:** [CC BY 4.0](LICENSE-ASSETS.md). Please credit "Ayubihs Magic by YOLOW92".
-- **Assets by others:** each under its own license, listed in [CREDITS.md](CREDITS.md). License texts are in [licenses](licenses/README.md).
-
-© 2026 YOLOW92
+- 원작: **Ayubihs Magic** by [YOLOW92](https://github.com/YOLOW92/ayubihs-magic)
+- 코드: Apache License 2.0 · YOLOW92가 직접 만든 에셋(모델·텍스처·효과·음향·음악): CC BY 4.0 (자세한 내용은 `LICENSE`, `LICENSE-ASSETS.md`, `NOTICE`)
+- 제3자 에셋은 `CREDITS.md`의 각 라이선스를 따릅니다. three.js(MIT), Rapier(Apache-2.0)를 포함합니다.
+- 한국어판: 비공식 번역판입니다. 원작자가 내려 달라고 요청하면 이 저장소와 배포를 비공개로 전환합니다.

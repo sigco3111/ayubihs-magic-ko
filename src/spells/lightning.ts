@@ -45,7 +45,7 @@ const fine = (l: V3[], seed: number) => { const R = mulberry(seed * 9e5 | 0), o:
 
 interface Strike { act: Act; p: V3; main: boolean }
 export const lightning: Make = (ctx, core) => {
-  ctx.tuning['落雷威力'] = { value: 1, min: .3, max: 2.5, label: '落雷威力' }; ctx.tuning['停电秒数'] = { value: 9, min: 0, max: 30, label: '停电秒数' };
+  ctx.tuning['落雷威力'] = { value: 1, min: .3, max: 2.5, label: '낙뢰 위력' }; ctx.tuning['停电秒数'] = { value: 9, min: 0, max: 30, label: '정전 시간(초)' };
   const bolts = arcs.on = new Arcs(), strikes: Strike[] = [], FR = 46, zone: V3 = [0, 0, 0]; let flick = false; ctx.render.scene.add(bolts.mesh);
   ctx.bus.on('rewind', e => { if (e.active) return; const n = ctx.time.now; bolts.ring.purge(n); for (let i = strikes.length - 1; i >= 0; i--) if (strikes[i].act.birth > n) strikes.splice(i, 1); });
   ctx.bus.on('reset', () => { bolts.ring.purge(-1e9); strikes.length = 0; });
@@ -122,7 +122,7 @@ export const lightning: Make = (ctx, core) => {
   }
   let chain: { p: V3; n: V3; fx: number; fz: number; i: number; side: number } | null = null;
   return {
-    id: 'lightning', name: '落雷', cooldown: .7, hint: '单击劈一道，按住连劈，附近会停电',
+    id: 'lightning', name: '낙뢰', cooldown: .7, hint: '한 번 누르면 한 줄기, 누르고 있으면 연속으로 내리칩니다. 근처는 정전됩니다',
     press() { ctx.player.pose('cast'); const t = target(), P = ctx.player.pos, h = strike(t, 1), l = Math.hypot(h.p[0] - P.x, h.p[2] - P.z) || 1; chain = { ...h, fx: (h.p[0] - P.x) / l, fz: (h.p[2] - P.z) / l, i: 0, side: ctx.rand() < .5 ? -1 : 1 }; },
     /** 按住：半秒后起，每隔 0.21 秒一道，共四道 */
     hold(t) {

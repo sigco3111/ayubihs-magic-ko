@@ -80,7 +80,7 @@ export const meteor: Make = (ctx, core) => {
   /** 崩出去的火块：带烟尾的抛物线，落地起一小片火 */
   function ejecta(T: V3, seed: number) { const n = 6; return Array.from({ length: n }, (_, i) => { const a = seed * 6.28 + i / n * 6.283 + Math.sin(i * 5.1 + seed * 40) * .4, v = 15 + 11 * Math.abs(Math.sin(i * 3.7 + seed * 9)), vy = 13 + 10 * Math.abs(Math.sin(i * 2.3 + seed * 5)), x = Math.cos(a) * v, z = Math.sin(a) * v, dur = 2 * vy / 13.5, p: V3 = [0, 0, 0]; return { dur, at(t: number) { p[0] = T[0] + x * t; p[1] = T[1] + 1 + vy * t - 6.75 * t * t; p[2] = T[2] + z * t; return p; } }; }); }
   return {
-    id: 'meteor', name: '陨石', cooldown: 12,
+    id: 'meteor', name: '운석', cooldown: 12,
     press() {
       const T = groundAt(ctx, core.aim(150), 6, 62, 20, 11), D = ctx.destruction, base = D.groundHeight(T[0], T[2]) || 0, high = T[1] - base > 2.5; // 不往自己脑袋上砸；指着屋顶就砸屋顶
       const yaw = ctx.player.yaw, best: Pick = { s: -1e9, a: yaw + .8, e: .6, lift: 0 }, hole = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3(0, -1, 0), out = new THREE.Vector3(0, 1, 0), pos: V3 = [...T], hear: V3 = [...T], seed = ctx.rand(), rocks = ejecta(T, seed), bits: (FxHandle | null)[] = rocks.map(() => null); let h: FxHandle | null = null, ready = false, built = 0; const W: ReturnType<typeof walls> = [];

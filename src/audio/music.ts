@@ -11,7 +11,7 @@ interface Deck { calm: AudioBufferSourceNode | null; battle: AudioBufferSourceNo
 interface Heat { t: number; a: number }
 interface Span { id: string; t0: number; t1: number }
 
-const NAMES = ['off', 'dusk', 'storm', 'glass'], LABELS = ['关', '黄昏', '风暴', '玻璃'], KEY = '声音.配乐';
+const NAMES = ['off', 'dusk', 'storm', 'glass'], LABELS = ['끔', '황혼', '폭풍', '유리'], KEY = '声音.配乐';
 const SR = 48000, XF = 480, LAYERS: Layer[] = ['calm', 'battle'];
 /** 热度每 TAU 秒降到三分之一；到 ON 进战斗，掉到 OFF 以下退回 */
 const TAU = 4, ON = 1, OFF = 0.3, N = 96;
@@ -30,8 +30,8 @@ export class Music {
   private heat: Heat[] = Array.from({ length: N }, () => ({ t: 1e9, a: 0 })); private hi = 0; private spans: Span[] = []; private x = 0; private y = 0; private z = 0; private failed = '';
   constructor(private g: Ctx, private base: string) {
     const url = g.params.get('music') ?? '1', forced = url === '0' ? 0 : NAMES.indexOf(url);
-    g.tuning['vol_music'] ??= { value: 0.5, min: 0, max: 1, label: '音乐音量' };
-    g.tuning[KEY] ??= { value: 1, min: 0, max: 3, label: '配乐', opts: LABELS }; this.forced = forced;
+    g.tuning['vol_music'] ??= { value: 0.5, min: 0, max: 1, label: '음악 음량' };
+    g.tuning[KEY] ??= { value: 1, min: 0, max: 3, label: '배경음악', opts: LABELS }; this.forced = forced;
     const b = g.bus, add = (a: number) => this.add(a);
     b.on('explosion', e => { add(clamp(0.8 * Math.sqrt(e.strength), 0.15, 1.6)); if (e.strength > 0.5) this.duck(e.pos, clamp(0.35 + 0.3 * e.strength, 0.4, 0.75)); });
     b.on('collapse', e => { add(clamp(Math.pow(e.mass / 500, 0.4), 0.2, 1.5)); if (e.mass > 60) this.duck(e.pos, clamp(0.35 + e.mass / 2500, 0.4, 0.7)); });

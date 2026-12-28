@@ -14,7 +14,7 @@ export interface Boot {
 }
 /** 各阶段的字样和估计秒数（两核机器实测）。玩过一次后改用这台机器自己的时间 */
 const STAGES: [string, string, number][] = [
-  ['player', gal ? '系好领带' : '穿上雨衣', 1], ['spells', gal ? '系好领带' : '穿上雨衣', 0.1], ['destruction', '唤醒物理', 4], ['city', '摆放街区', 14], ['render', '铺开湿路面', 0.1], ['fx', '铺开湿路面，点火起尘', 13], ['lights', '收集雨声', 0.1], ['audio', '收集雨声', 0.1], ['ui', '收集雨声', 0.1], ['first', '等天色暗下来', 3.3], ['rehearse', '悄悄排练一次坍塌', 8],
+  ['player', gal ? '넥타이 매기' : '우비 입기', 1], ['spells', gal ? '넥타이 매기' : '우비 입기', 0.1], ['destruction', '물리 깨우기', 4], ['city', '거리 배치', 14], ['render', '젖은 노면 펴기', 0.1], ['fx', '젖은 노면 펴고 불붙이고 먼지 일으키기', 13], ['lights', '빗소리 모으기', 0.1], ['audio', '빗소리 모으기', 0.1], ['ui', '빗소리 모으기', 0.1], ['first', '날이 어두워지길 기다리기', 3.3], ['rehearse', '조용히 붕괴 한 번 예행', 8],
 ];
 const KEY = 'shibuya.load.1';
 
@@ -30,22 +30,22 @@ export function createBoot(): Boot {
     times,
     async check() {
       const c = document.createElement('canvas'), gl = c.getContext('webgl2', { powerPreference: 'high-performance' });
-      if (!gl) { message('这台电脑的浏览器打不开三维画面', '需要 WebGL2。请用新版 Chrome 或 Edge，在设置的“系统”里打开“使用图形加速功能”，然后重启浏览器再来。'); return false; }
+      if (!gl) { message('이 컴퓨터의 브라우저가 3D 화면을 열지 못합니다', 'WebGL2가 필요합니다. 최신 Chrome이나 Edge에서 설정의 \'시스템\'에서 \'그래픽 가속 사용\'을 켜고 브라우저를 다시 시작하세요.'); return false; }
       const d = gl.getExtension('WEBGL_debug_renderer_info'), name = String(d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)), soft = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name); gl.getExtension('WEBGL_lose_context')?.loseContext();
       if (!soft || new URLSearchParams(location.search).has('test')) return true;
-      message('浏览器没有用上显卡', '现在画面由处理器硬算，会慢到没法玩。请在 Chrome 地址栏打开 chrome://settings/system，开启“使用图形加速功能”后重启浏览器；如果已经开着，多半是显卡驱动没装好。');
-      return await new Promise<boolean>(r => { const b = link('仍然进入（会非常慢）', () => { b.remove(); root.classList.remove('msg'); card.querySelector('h1')!.innerHTML = 'Ayubihs<i> </i>Magic'; r(true); }); });
+      message('브라우저가 그래픽카드를 쓰지 못합니다', '지금은 화면을 CPU가 계산해서 플레이하기 어려울 만큼 느립니다. Chrome 주소창에서 chrome://settings/system을 열어 \'그래픽 가속 사용\'을 켜고 브라우저를 다시 시작하세요. 이미 켜져 있다면 그래픽 드라이버 문제일 가능성이 큽니다.');
+      return await new Promise<boolean>(r => { const b = link('그래도 들어가기(아주 느립니다)', () => { b.remove(); root.classList.remove('msg'); card.querySelector('h1')!.innerHTML = 'Ayubihs<i> </i>Magic'; r(true); }); });
     },
     stage(name) {
       performance.mark('载入 ' + name); end(); const i = STAGES.findIndex(s => s[0] === name); if (i < 0) return; at = i; t0 = performance.now(); const a = w.slice(0, i).reduce((p, q) => p + q, 0) / total, b = a + w[i] / total; run(a + (b - a) * 0.96, w[i]); say.textContent = STAGES[i][1];
-      slow = window.setTimeout(() => { say.textContent = STAGES[i][1] + '（比平时慢，还在继续）'; }, Math.max(20, w[i] * 4) * 1000);
+      slow = window.setTimeout(() => { say.textContent = STAGES[i][1] + '(평소보다 느립니다. 계속 진행 중)'; }, Math.max(20, w[i] * 4) * 1000);
     },
     ready() { end(); at = -1; run(1, 0.3); try { localStorage.setItem(KEY, JSON.stringify(times)); } catch { /* 存不了就算了 */ } },
     click(go) {
-      root.classList.add('live'); say.textContent = '点击开始';
+      root.classList.add('live'); say.textContent = '클릭해서 시작';
       return new Promise(r => { const f = (e: Event) => { if (e instanceof KeyboardEvent && !['Enter', 'Space'].includes(e.code)) return; removeEventListener('pointerdown', f); removeEventListener('keydown', f); go(); r(); }; addEventListener('pointerdown', f); addEventListener('keydown', f); });
     },
     gone() { root.classList.add('gone'); setTimeout(() => { if (root.classList.contains('gone')) root.style.display = 'none'; }, 900); },
-    fail(title, text) { clearTimeout(slow); message(title, text); if (!card.querySelector('button')) link('重新载入', () => location.reload()); },
+    fail(title, text) { clearTimeout(slow); message(title, text); if (!card.querySelector('button')) link('다시 불러오기', () => location.reload()); },
   };
 }

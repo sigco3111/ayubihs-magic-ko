@@ -18,7 +18,7 @@ export const shatter: Make = (ctx, core) => { const R = relics(ctx), F = field(c
       mine.sort((a, b) => a.d - b.d); if (mine[0]) mine[0].main = true; out.push(...mine); } return out.sort((a, b) => a.d - b.d);
   }
   return {
-  id: 'shatter', name: '冰封碎城', cooldown: 10,
+  id: 'shatter', name: '빙결 파성', cooldown: 10,
   press() {
     const C = groundAt(ctx, core.aim(120), 6, 34, 15, 8), D = ctx.destruction, fx = ctx.fx, high = C[1] - (D.groundHeight(C[0], C[2]) || 0) > 2.5, gy = (x: number, z: number) => high ? surface(ctx, x, z, C[1] + 1.5) : D.groundHeight(x, z) || 0, P = ctx.player.pos, P0: V3 = v3(P), rnd = ctx.rand, born = ctx.time.now;
     let built = 0; const W: ReturnType<typeof walls> = [], when = (d: number) => .05 + d / 36, dist = Math.hypot(C[0] - P.x, C[2] - P.z) || 1, ux = (C[0] - P.x) / dist, uz = (C[2] - P.z) / dist;

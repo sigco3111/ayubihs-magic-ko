@@ -68,7 +68,7 @@ export const quake: Make = (ctx, core) => {
     core.play({ id: 'quake', dur: 4, cues: cues.sort((a, b) => a[0] - b[0]), draw(age) { const e = ss(0, .3, age) * ss(3, 1.7, age), low = 1 - ss(.3, .6, ctx.player.pitch); /* 仰着头放时不抬高：一抬，蹲着的人就掉出画面底边 */ core.eye(1.1 * e * low, 1.3 * e, 4 * e, -.075 * e * (.4 + .6 * low)); } }); // 镜头抬高、后退一点，看得见整条缝
   }
   return {
-    id: 'quake', name: '地裂', cooldown: 1.45,
+    id: 'quake', name: '지진 균열', cooldown: 1.45,
     press() {
       ctx.player.pose('slam'); ctx.bus.emit('spell', { id: 'quake', phase: 'charge', pos: v3(core.hand()) }); const gait = (ctx.player as unknown as { gait?: { slam: number } }).gait;
       // 等掌心真的贴地；人在空中就等落地。5 秒还没拍到就算了

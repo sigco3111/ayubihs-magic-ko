@@ -9,7 +9,7 @@ import { Volumes } from './volume';
 const RISE = .7, TAIL = 3, TALL = 8.5, DOWN = new THREE.Vector3(0, -1, 0), O3 = new THREE.Vector3(), D3 = new THREE.Vector3();
 interface Storm { act: Act; pos: V3; R: number; vx: number; vz: number; vy: number; track: number[]; rel: number; fx: FxHandle | null; field: number; beat: number; /** 三个探点各自的承托高度 */ sup: V3; probe: number }
 export const wind: Make = (ctx, core) => {
-  ctx.tuning['狂风强度'] = { value: 1, min: .4, max: 2, label: '狂风强度' }; ctx.tuning['狂风粗细'] = { value: 3.8, min: 1.5, max: 6, label: '狂风粗细（米）' };
+  ctx.tuning['狂风强度'] = { value: 1, min: .4, max: 2, label: '광풍 강도' }; ctx.tuning['狂风粗细'] = { value: 3.8, min: 1.5, max: 6, label: '광풍 굵기(m)' };
   const live: Storm[] = [], vol = new Volumes(ctx, 'funnel', 3, 9); let cur: Storm | null = null; const D = ctx.destruction;
   ctx.bus.on('reset', () => { live.length = 0; cur = null; });
   ctx.bus.on('rewind', e => { if (!e.active) { const n = ctx.time.now; for (let i = live.length - 1; i >= 0; i--) if (live[i].act.birth > n) live.splice(i, 1); } });
@@ -26,7 +26,7 @@ export const wind: Make = (ctx, core) => {
     const a = ctx.player.aim(85), P = ctx.player.pos, w = a.normal.y < .5 ? r + .8 : 0; let x = a.point.x + a.normal.x * w - P.x, z = a.point.z + a.normal.z * w - P.z; const d = Math.hypot(x, z) || 1, m = Math.max(r * 2.6, Math.min(70, d)); x *= m / d; z *= m / d; goal[0] = P.x + x; goal[1] = a.hit ? a.point.y : P.y; goal[2] = P.z + z; return goal;
   };
   return {
-    id: 'wind', name: '狂风', cooldown: 1.2,
+    id: 'wind', name: '광풍', cooldown: 1.2,
     press() {
       ctx.player.pose('hold', .25); const R = core.tune('狂风粗细'), g = aim(R), y = Math.min(under(g[0], g[1], g[2]), under(g[0] + 1.2, g[1], g[2]), under(g[0], g[1], g[2] + 1.2)), pos: V3 = [g[0], y, g[2]];
       const s: Storm = { act: null as unknown as Act, pos, R, vx: 0, vz: 0, vy: 0, track: [0, ...pos], rel: Infinity, fx: null, field: 0, beat: -1, sup: [y, y, y], probe: 0 }; cur = s; live.push(s); if (live.length > 24) live.shift();

@@ -6,12 +6,12 @@ import { saved, scan } from './settings';
 
 /** 一句操作提示。法术自己写了 hint 就用它的 */
 const HINT: Record<SpellId, string> = {
-  blast: '点一下打出去，按住能攒大一倍', quake: '拍地，裂缝朝准星撕过去，从楼底下过楼就塌', gravity: '按住把东西吸成一团，松手砸出去', lightning: '劈在准星上，附近会停电', wind: '按住起龙卷，跟着准星走，松手甩出去。把火打进风里试试',
-  frost: '霜从准星处爬开，冻过的东西一碰就碎。冻完接一发爆炎试试', firestorm: '按住放火龙卷，跟着准星走，松手炸开', shatter: '冻住整个街角，再一掌震碎', meteor: '叫一颗陨石砸向准星，站远一点',
+  blast: '한 번 누르면 발사, 누르고 있으면 두 배까지 모입니다', quake: '땅을 쳐서 조준점 쪽으로 균열을 찢어 보냅니다. 건물 아래로 지나가면 무너집니다', gravity: '누르고 있으면 물체를 한 덩어리로 끌어 모으고, 놓으면 던집니다', lightning: '조준점에 내리칩니다. 근처는 정전됩니다', wind: '누르고 있으면 회오리가 생겨 조준점을 따라갑니다. 놓으면 휘둘러 날립니다. 불을 바람에 넣어 보세요',
+  frost: '조준점에서 서리가 번집니다. 얼어붙은 것은 한 대면 부서집니다. 얼린 뒤 폭염을 날려 보세요', firestorm: '누르고 있으면 불 회오리가 나가 조준점을 따라갑니다. 놓으면 터집니다', shatter: '길모퉁이를 통째로 얼린 뒤 한 손으로 부숩니다', meteor: '조준점으로 운석을 불러 떨어뜨립니다. 멀리 서세요',
 };
-const KEYS: [string, string][] = [['左键', '放魔法，有些要按住'], ['1 到 9、滚轮', '换魔法'], ['W A S D', '走，按住 Shift 跑'], ['空格', '跳'], ['Q', '朝走的方向翻滚'], ['E', '按住腾空'], ['R', '按住倒流时间'], ['Backspace', '整条街恢复原样'], ['Tab', '调节面板'], ['H', '隐藏界面，拍照用'], ['F11', '全屏'], ['Esc', '暂停']];
+const KEYS: [string, string][] = [['왼쪽 버튼', '마법 사용, 일부는 누르고 있어야 합니다'], ['1~9, 휠', '마법 바꾸기'], ['W A S D', '이동, Shift를 누르면 달리기'], ['스페이스', '점프'], ['Q', '이동 방향으로 구르기'], ['E', '누르면 떠오르기'], ['R', '누르고 있으면 시간 역행'], ['Backspace', '거리 전체를 원래대로'], ['Tab', '조절 패널'], ['H', '인터페이스 숨기기(사진용)'], ['F11', '전체 화면'], ['Esc', '일시정지']];
 
-const HELLO = '左键放魔法　数字键换一个　按住 R 倒流　Tab 调节';
+const HELLO = '왼쪽 버튼 마법　숫자키 마법 변경　R 누르고 시간 역행　Tab 조절';
 /** 还没好就点：准星缩一下、抖一下 */
 const NO = [{ transform: 'none' }, { transform: 'scale(.66)' }, { transform: 'translateX(-3px) scale(.8)' }, { transform: 'translateX(3px) scale(.92)' }, { transform: 'none' }];
 
@@ -27,16 +27,16 @@ export interface Ui extends System {
 
 export function create(ctx: Ctx): Ui {
   const root = document.getElementById('ui')!, app = document.getElementById('app')!; root.className = 'off';
-  root.innerHTML = `<div class="rew"><p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12l-8-6zM20 6v12l-8-6z"/></svg><b>0.0</b><span> 秒</span></p></div>
+  root.innerHTML = `<div class="rew"><p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12l-8-6zM20 6v12l-8-6z"/></svg><b>0.0</b><span> 초</span></p></div>
 <div class="aim"><svg class="dot" viewBox="0 0 64 64"><circle cx="32" cy="32" r="2.4" fill="#000" fill-opacity=".35"/><circle cx="32" cy="32" r="1.4" fill="currentColor"/></svg><div class="ret"></div><svg class="ring" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="17" stroke="#fff" stroke-opacity=".16" stroke-width="1.6"/><circle class="arc" cx="32" cy="32" r="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" transform="rotate(-90 32 32)" stroke-dasharray="${RING}" stroke-dashoffset="${RING}"/></svg><div class="fly"><b></b></div></div>
-<div class="bar"><p class="now"><b></b><span></span></p><div class="cells"></div></div><p class="tip"></p><p class="again">点一下画面继续</p><p class="fps"></p>`;
+<div class="bar"><p class="now"><b></b><span></span></p><div class="cells"></div></div><p class="tip"></p><p class="again">화면을 눌러 계속</p><p class="fps"></p>`;
   const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!, rew = $('.rew'), rewN = $('.rew b'), rewI = $('.rew span'), ret = $('.ret'), aim = $('.aim'), arc = $<SVGCircleElement>('.arc'), fly = $('.fly'), flyB = $('.fly b'), bar = $('.bar'), cells = $('.cells'), nowB = $('.now b'), nowS = $('.now span'), tip = $('.tip'), again = $('.again'), fps = $('.fps');
-  const stop = document.createElement('section'); stop.className = 'pause'; stop.innerHTML = `<div><h2>暂停</h2><button class="go">继续</button><p class="how">点画面任何地方，或按回车、空格</p><dl>${KEYS.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p class="by">Ayubihs Magic　© 2026 YOLOW92</p></div>`; root.append(stop);
+  const stop = document.createElement('section'); stop.className = 'pause'; stop.innerHTML = `<div><h2>일시정지</h2><button class="go">계속</button><p class="how">화면 아무 곳이나 누르거나 Enter·Space</p><dl>${KEYS.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p class="by">Ayubihs Magic　© 2026 YOLOW92</p></div>`; root.append(stop);
 
   // 自己登记的旋钮
-  ctx.tuning['时间.流速'] ??= { value: 1, min: 0.05, max: 1, label: '时间流速（慢动作）' };
-  ctx.tuning['镜头.灵敏度'] ??= { value: 1, min: 0.2, max: 3, label: '鼠标灵敏度' };
-  ctx.tuning['镜头.震动'] ??= { value: 1, min: 0, max: 1.5, label: '镜头震动' };
+  ctx.tuning['时间.流速'] ??= { value: 1, min: 0.05, max: 1, label: '시간 속도(슬로모션)' };
+  ctx.tuning['镜头.灵敏度'] ??= { value: 1, min: 0.2, max: 3, label: '마우스 감도' };
+  ctx.tuning['镜头.震动'] ??= { value: 1, min: 0, max: 1.5, label: '카메라 흔들림' };
 
   let playing = false, real = false, paused = false, hidden = false, cell: { e: HTMLElement; id: SpellId; cd: number }[] = [], cur: SpellId | '' = '', awake = 0, tipUntil = 0, dry: number | undefined;
   const panel = createPanel(ctx, root, () => tuneOff());
@@ -113,7 +113,7 @@ export function create(ctx: Ctx): Ui {
       if (!playing) return; const t = ctx.time, i = ctx.input, sp = ctx.spells, tn = t.real;
       if (i.pressed('KeyH')) { hidden = !hidden; root.classList.toggle('bare', hidden); if (hidden && panel.open) tuneOff(); }
       if (i.pressed('Tab')) { if (panel.open) tuneOff(); else { if (hidden) { hidden = false; root.classList.remove('bare'); } tuneOn(); } }
-      if (saved.fps) { fN++; fT += t.realDt; fMax = Math.max(fMax, t.realDt); if (fT > 0.5) { text(fps, `${Math.round(fN / fT)} 帧　最慢 ${(fMax * 1000).toFixed(1)} 毫秒`); fN = fT = fMax = 0; } } S.fps = put(fps, 'on', saved.fps, S.fps);
+      if (saved.fps) { fN++; fT += t.realDt; fMax = Math.max(fMax, t.realDt); if (fT > 0.5) { text(fps, `${Math.round(fN / fT)} 프레임　최저 ${(fMax * 1000).toFixed(1)}ms`); fN = fT = fMax = 0; } } S.fps = put(fps, 'on', saved.fps, S.fps);
       if (hidden || !sp) return;
       // 法术
       if (sp.current !== cur) { const first = !cur; cur = sp.current; ret.innerHTML = reticle(cur); const s = sp.list.find(x => x.id === cur) as { name: string; hint?: string } | undefined; text(nowB, s?.name ?? ''); text(nowS, s?.hint ?? HINT[cur]); for (const c of cell) c.e.classList.toggle('on', c.id === cur); if (!first || !real) wake(4); }
@@ -121,13 +121,13 @@ export function create(ctx: Ctx): Ui {
       if (sp.dry !== undefined && sp.dry !== dry) { if (tn - sp.dry < .1) { ret.animate(NO, 210); wake(1.6); ctx.audio.play('concrete_small', { gain: 2.2, rate: .42 }); } dry = sp.dry; }
       const hold = sp.holding, ch = hold ? Math.round(sp.charge * 60) : 0; S.hold = put(aim, 'hold', hold && ch > 0, S.hold); if (ch !== S.arc) { S.arc = ch; arc.style.strokeDashoffset = String((RING * (1 - ch / 60)).toFixed(1)); } S.dim = put(aim, 'dim', busy > 0 && !hold, S.dim);
       S.bar = put(bar, 'on', (tn < awake || panel.open) && !t.rewinding, S.bar); S.dimName = put(bar, 'cast', tn < castUntil && !panel.open, S.dimName); S.tip = put(tip, 'on', tn < tipUntil && !t.rewinding, S.tip);
-      if (tn > teachAt) { teachAt = Infinity; if (!taught) { taught = true; say('按住 R，让它自己立回去', 6); } }
+      if (tn > teachAt) { teachAt = Infinity; if (!taught) { taught = true; say('R을 누르고 있으면 스스로 다시 섭니다', 6); } }
       // 腾空体力：没满或正在飞才出现
       const g = (ctx.player as unknown as { gait?: { energy: number; hover: boolean } }).gait, en = g?.energy ?? 1, fq = Math.round(en * 80); S.fly = put(fly, 'on', en < 0.985 || !!g?.hover, S.fly); if (fq !== S.flyQ) { S.flyQ = fq; flyB.style.transform = `scaleX(${fq / 80})`; }
       // 倒流
       S.rew = put(rew, 'on', t.rewinding, S.rew); if (t.rewinding) { const d = Math.round(ctx.destruction.rewindDepth * 10); if (d !== S.rewQ) { S.rewQ = d; text(rewN, d ? (d / 10).toFixed(1) : '到头了'); rewI.hidden = !d; } }
-      else if (i.pressed('KeyR') && ctx.destruction.rewindDepth <= 0.02) say('已经倒到头了', 1.6);
+      else if (i.pressed('KeyR') && ctx.destruction.rewindDepth <= 0.02) say('더는 되돌릴 수 없습니다', 1.6);
     },
-    stats: () => ({ 状态: !playing ? '未开始' : paused ? '暂停' : panel.open ? '调节' : '玩', 锁鼠标: document.pointerLockElement === app ? 1 : 0 }),
+    stats: () => ({ 상태: !playing ? '시작 전' : paused ? '일시정지' : panel.open ? '조절' : '플레이', 마우스잠금: document.pointerLockElement === app ? 1 : 0 }),
   };
 }

@@ -10,7 +10,7 @@ import { Icicles } from './icicles';
 const SPEED = 36, CREEP = 15, T0 = .1, MIST: V3 = [.62, .67, .72], FOGS = 4;
 interface Cast { act: Act; foot: V3; p: V3; n: V3; wall: boolean; R: number; t1: number; done: number }
 export const frost: Make = (ctx, core) => {
-  ctx.tuning['寒潮范围'] = { value: 11, min: 4, max: 17, label: '寒潮范围（米）' }; ctx.tuning['寒潮脆化'] = { value: .8, min: .2, max: 1, label: '寒潮脆化' };
+  ctx.tuning['寒潮范围'] = { value: 11, min: 4, max: 17, label: '한파 범위(m)' }; ctx.tuning['寒潮脆化'] = { value: .8, min: .2, max: 1, label: '한파 취성' };
   const zones: { t: number; p: V3; r: number }[] = [], casts: Cast[] = [], D = ctx.destruction, ice = new Icicles(ctx), fog = new Volumes(ctx, 'fog', FOGS, 8); let round = 0, used = 0, warm = 3, flick: V3 | null = null, flickR = 0;
   ctx.bus.on('reset', () => { zones.length = casts.length = 0; }); ctx.bus.on('rewind', e => { if (e.active) return; const n = ctx.time.now; for (let i = zones.length - 1; i >= 0; i--) if (zones[i].t > n) zones.splice(i, 1); for (let i = casts.length - 1; i >= 0; i--) if (casts[i].act.birth > n) casts.splice(i, 1); });
   const frozen = (p: V3) => { const now = ctx.time.now; for (const z of zones) if (now > z.t + .3 && now < z.t + 90 && (p[0] - z.p[0]) ** 2 + (p[1] - z.p[1]) ** 2 + (p[2] - z.p[2]) ** 2 < z.r * z.r) return true; return false; };
@@ -19,7 +19,7 @@ export const frost: Make = (ctx, core) => {
     ctx.fx.spawn('glassBurst', { pos: [...e.pos], radius: Math.min(1.6, .5 + e.size * .6), intensity: .75, vel: [e.vel[0] * .5, Math.max(1, e.vel[1] * .5), e.vel[2] * .5] }); ctx.fx.spawn('dustPuff', { pos: [...e.pos], radius: Math.min(2, .7 + e.size * .5), intensity: .45, color: MIST, vel: [e.vel[0] * .25, .4, e.vel[2] * .25] });
   });
   return {
-    id: 'frost', name: '寒潮', cooldown: 1.3,
+    id: 'frost', name: '한파', cooldown: 1.3,
     press() {
       ctx.player.pose('cast'); const { point, normal } = core.aim(60), R = core.tune('寒潮范围'), amt = core.tune('寒潮脆化'), P = ctx.player.pos, n = v3(normal), wall = normal.y < .5, p = v3(point), gy = (x: number, z: number) => D.groundHeight(x, z) || 0;
       const dx = p[0] - P.x, dz = p[2] - P.z, L = Math.max(.5, Math.hypot(dx, dz)), ux = dx / L, uz = dz / L, T1 = T0 + L / SPEED, tg = R / CREEP, cues: Act['cues'] = [], hand = core.palm(new THREE.Vector3(), .12), aim = point.clone().sub(hand).normalize(), seed = ctx.rand();

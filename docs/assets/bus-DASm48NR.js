@@ -1,0 +1,1 @@
+function e(){let e=new Map;return{on(t,n){let r=e.get(t);return r||e.set(t,r=new Set),r.add(n),()=>r.delete(n)},emit(t,n){let r=e.get(t);if(r)for(let e of r)e(n)}}}function t(e){let t=e>>>0;return()=>{t=t+0x6d2b79f5|0;let e=Math.imul(t^t>>>15,1|t);return(((e=e+Math.imul(e^e>>>7,61|e)^e)^e>>>14)>>>0)/4294967296}}export{t as n,e as t};

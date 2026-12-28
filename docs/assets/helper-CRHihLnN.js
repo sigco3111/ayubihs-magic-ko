@@ -1,0 +1,1 @@
+const e=self;e.onmessage=t=>{let n=t.data,r=new WebAssembly.Instance(n.mod,{env:{memory:n.mem,now:()=>0}}).exports;r.__stack_pointer.value=n.sp,e.postMessage(1),r.helper(n.id)};

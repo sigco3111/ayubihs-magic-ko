@@ -78,7 +78,7 @@ export const gravity: Make = (ctx, core) => {
     }
   }
   return {
-    id: 'gravity', name: '引力', cooldown: .7,
+    id: 'gravity', name: '인력', cooldown: .7,
     press() { cur = hold(); },
     release(_t, cancel) { const a = cur; cur = null; if (!a) return; core.finish(a); if (cancel) { ctx.player.pose('idle'); return; } a.throw!(); },
     warm: () => [[.2, () => { cur = hold(); }], [1.4, () => { const a = cur; cur = null; if (a) { core.finish(a); a.throw!(); } }]],

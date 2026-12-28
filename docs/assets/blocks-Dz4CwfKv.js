@@ -1,0 +1,1 @@
+import{O as e,ar as t,jr as n,mr as r}from"./three.core-BYoksY3U.js";async function i(i){let a=new t(new n(300,300).rotateX(-Math.PI/2),new r({color:2369580,roughness:.4}));i.render.scene.add(a);for(let n=0;n<12;n++){let r=new t(new e(14,24,14),i.render.cityMaterial(`opaque`));r.position.set(n%4*26-40,12,-20-Math.floor(n/4)*26),i.render.scene.add(r)}}export{i as default};

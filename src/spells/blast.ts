@@ -112,7 +112,7 @@ export const blast: Make = (ctx, core) => {
   }
 
   return {
-    id: 'blast', name: '爆炎', cooldown: .3,
+    id: 'blast', name: '폭염', cooldown: .3,
     press() { cur = hold(); ctx.player.pose('hold', 0); },
     release(_t, cancel) { const a = cur; if (!a) return; const s = 1 + (core.tune('蓄力倍数') - 1) * grow(ctx.time.now - a.birth), lift = above(ctx.time.now - a.birth); core.finish(a); cur = null; if (cancel) { ctx.player.pose('idle'); return; } fire(s, lift); },
     update() { if (wrecks.length && !ctx.time.rewinding) claim(); },

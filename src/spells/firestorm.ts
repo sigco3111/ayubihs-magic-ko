@@ -42,7 +42,7 @@ export const firestorm: Make = (ctx, core) => {
       [T + SQUEEZE + .7, () => ctx.fx.spawn('embers', { pos: [s.pos[0], s.pos[1] + 7, s.pos[2]], radius: 13, intensity: 3, duration: 3, vel: [0, -1, 0] })]); s.a.cues.sort((a, b) => a[0] - b[0]);
   }
   return {
-    id: 'firestorm', name: '火龙卷', cooldown: 7,
+    id: 'firestorm', name: '불 회오리', cooldown: 7,
     press() {
       const G = groundAt(ctx, core.aim(110), BIG * KEEP + .5, 34, 17, 7.5);
       const s: Storm = { a: null as never, out: Infinity, pos: G, log: [], vx: 0, vz: 0, field: 0, wind: null, fire: null, beat: 0, seed: ctx.rand(), near: [], lean: 0, lit: new Map(), flames: 0, turn: 0 };
